@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:whattodo/utils/app_constant.dart';
+import 'package:whattodo/utils/app_util.dart';
+import 'package:whattodo/utils/keys.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+class AboutUsScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          "About",
+          key: ValueKey(AboutUsKeys.TITLE_ABOUT),
+        ),
+      ),
+      body: Container(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: ListView(
+            children: <Widget>[
+              Card(
+                child: Column(
+                  children: <Widget>[
+                    ListTile(
+                        leading: Icon(Icons.bug_report, color: Colors.black),
+                        title: Text(
+                          "Report an Issue",
+                          key: ValueKey(AboutUsKeys.TITLE_REPORT),
+                        ),
+                        subtitle: Text(
+                          "Having an issue ? Report it here",
+                          key: ValueKey(AboutUsKeys.SUBTITLE_REPORT),
+                        ),
+                        onTap: () => launchURL(ISSUE_URL)),
+                    ListTile(
+                      leading: Icon(Icons.update, color: Colors.black),
+                      title: Text("Version"),
+                      subtitle: FutureBuilder<PackageInfo>(
+                        future: PackageInfo.fromPlatform(),
+                        builder: (context, snapshot) {
+                          final versionName = snapshot.data?.version ?? '1.0.0';
+                          return Text(
+                            versionName,
+                            key: ValueKey(AboutUsKeys.VERSION_NUMBER),
+                          );
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16.0, left: 16.0),
+                      child: Text("Author",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FONT_MEDIUM)),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.perm_identity, color: Colors.black),
+                      title: Text(
+                        "Youssef Shawat",
+                        key: ValueKey(AboutUsKeys.AUTHOR_NAME),
+                      ),
+                      subtitle: Text(
+                        "youssefshawat",
+                        key: ValueKey(AboutUsKeys.AUTHOR_USERNAME),
+                      ),
+                      onTap: () => launchURL(GITHUB_URL),
+                    ),
+                    ListTile(
+                        leading: Icon(Icons.bug_report, color: Colors.black),
+                        title: Text("Fork on Github"),
+                        onTap: () => launchURL(PROJECT_URL)),
+                    ListTile(
+                        leading: Icon(Icons.email, color: Colors.black),
+                        title: Text("Send an Email"),
+                        subtitle: Text(
+                          "youssefshawat0@gmail.com",
+                          key: ValueKey(AboutUsKeys.AUTHOR_EMAIL),
+                        ),
+                        onTap: () => launchURL(EMAIL_URL)),
+                  ],
+                ),
+              ),
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16.0, left: 16.0),
+                      child: Text("Ask Question ?",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FONT_MEDIUM)),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: <Widget>[
+                          IconButton(
+                            icon: Icon(Icons.link, color: Colors.black),
+                            onPressed: () => launchURL(GITHUB_URL),
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.email, color: Colors.black),
+                            onPressed: () => launchURL(EMAIL_URL),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16.0, left: 16.0),
+                      child: Text("Apache Licensee",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: FONT_MEDIUM)),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: ListTile(
+                        subtitle: Text("Copyright 2026 Youssef Shawat"
+                            '\n\nLicensed under the Apache License, Version 2.0 (the "License") you may not use this file except in compliance with the License. You may obtain a copy of the License at'
+                            "\n\n\nhttp://www.apache.org/licenses/LICENSE-2.0"
+                            '\n\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.'),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
